@@ -1,0 +1,48 @@
+name: Sync NEU SkyBlock Data
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout sb-skyblock-data
+        uses: actions/checkout@v4
+
+      - name: Shallow clone NotEnoughUpdates-REPO
+        run: git clone --depth 1 https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO.git /tmp/neu-upstream
+
+      - name: Sync items and build manifest + zip
+        run: |
+          UPSTREAM_SHA=$(git -C /tmp/neu-upstream rev-parse HEAD)
+          python3 scripts/build_sync.py /tmp/neu-upstream/items . "$UPSTREAM_SHA" /tmp/neu-items.zip
+
+      - name: Check for item or manifest changes
+        id: diff
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add items manifest.json scripts .github
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            UPSTREAM_SHA=$(git -C /tmp/neu-upstream rev-parse --short HEAD)
+            git commit -m "chore: sync NEU items ($UPSTREAM_SHA)"
+            git push origin HEAD:main
+          fi
+
+      - name: Update latest-snapshot release zip
+        if: steps.diff.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-snapshot
+          name: Latest NEU Items Snapshot
+          files: /tmp/neu-items.zip
+          prerelease: false
