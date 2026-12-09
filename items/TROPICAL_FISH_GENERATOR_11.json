@@ -18,9 +18,11 @@
   "internalname": "TROPICAL_FISH_GENERATOR_11",
   "clickcommand": "",
   "crafttext": "",
-  "modver": "Firmament 44.3.0-dev+mc26.2+g60a6a1b9",
-  "infoType": "",
-  "info": [],
+  "modver": "Firmament 44.2.0-dev+mc26.2+g613848a",
+  "infoType": "WIKI_URL",
+  "info": [
+    "https://hypixelskyblock.minecraft.wiki/w/Tropical_Fish_Minion"
+  ],
   "recipes": [
     {
       "A1": "ENCHANTED_COOKED_TROPICAL_FISH:1",

@@ -18,9 +18,11 @@
   "internalname": "SALMON_GENERATOR_7",
   "clickcommand": "",
   "crafttext": "",
-  "modver": "Firmament 44.3.0-dev+mc26.2+g60a6a1b9",
-  "infoType": "",
-  "info": [],
+  "modver": "Firmament 44.2.0-dev+mc26.2+g613848a",
+  "infoType": "WIKI_URL",
+  "info": [
+    "https://hypixelskyblock.minecraft.wiki/w/Salmon_Minion"
+  ],
   "recipes": [
     {
       "A1": "ENCHANTED_RAW_SALMON:8",

@@ -37,15 +37,17 @@
   "clickcommand": "",
   "crafttext": "",
   "modver": "Firmament 44.3.0-dev+mc26.2+g60a6a1b9",
-  "infoType": "",
-  "info": [],
+  "infoType": "WIKI_URL",
+  "info": [
+    "https://hypixelskyblock.minecraft.wiki/w/Pooch_Sword"
+  ],
   "recipes": [
     {
       "A1": "",
-      "A2": "SVEN_FRAGMENT:8",
+      "A2": "SVEN_FRAGMENT:9",
       "A3": "",
       "B1": "",
-      "B2": "SVEN_FRAGMENT:8",
+      "B2": "SVEN_FRAGMENT:9",
       "B3": "",
       "C1": "GOLDEN_TOOTH:12",
       "C2": "POOCH_SWORD:1",
