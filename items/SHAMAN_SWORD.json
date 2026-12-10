@@ -33,7 +33,7 @@
   ],
   "internalname": "SHAMAN_SWORD",
   "clickcommand": "viewrecipe",
-  "crafttext": "",
+  "crafttext": "Requires: Wolf Slayer 4",
   "modver": "Firmament 44.3.0-dev+mc26.2+g60a6a1b9",
   "infoType": "WIKI_URL",
   "info": [
@@ -43,7 +43,7 @@
   "recipes": [
     {
       "A1": "",
-      "A2": "GOLDEN_TOOTH:2",
+      "A2": "WOLF_TOOTH:12",
       "A3": "",
       "B1": "",
       "B2": "ENCHANTED_IRON:64",
